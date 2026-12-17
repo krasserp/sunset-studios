@@ -1,5 +1,5 @@
 {{ $id := .id | default "studio-gear" }}
-{{ with site.Data.studio_gear }}
+{{ with hugo.Data.studio_gear }}
 <section id="{{ $id }}" class="section studio-gear" aria-labelledby="{{ $id }}-title">
   <div class="container">
     <h2 id="{{ $id }}-title">{{ .heading }}</h2>

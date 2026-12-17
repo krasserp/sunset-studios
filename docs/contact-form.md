@@ -23,3 +23,14 @@ The `form_submitted` event requires `window.sunsetConsent?.analytics` at respons
 Local verification: `node --test tests/*.test.cjs` covers accepted/rejected/failed/timed-out requests, invalid forms, pending and repeat submissions, consent combinations, withdrawal during a request, no delayed replay, later enquiries, and preserved Meta events. Build into a temporary directory to check fingerprinted assets without changing reviewed production artifacts: `hugo --destination /tmp/sunset-ga4-build --cacheDir /tmp/sunset-ga4-cache`.
 
 After a separately authorized deployment, use Tag Assistant on the HTTPS production site and grant Analytics consent. Submit a clearly labelled test enquiry (this sends a real enquiry). Confirm exactly one `form_submitted` dataLayer event after the accepted response and one `conversion_event_submit_lead_form` conversion sent by GTM. Check that the outgoing GA4 request targets the existing Sunset Studios measurement ID, then open that property's Realtime event list or DebugView with Tag Assistant debug mode enabled. Repeat a submit click to confirm no duplicate. With Analytics denied, a successful enquiry must produce no `form_submitted` event or GA4 conversion; granting consent afterward must not replay it. No GA4 dashboard receipt or live GTM destination configuration is verified by local tests.
+
+## Submission diagnostics
+
+With Analytics consent, an unsuccessful attempt pushes `form_submission_failed` to the GTM data layer with the fixed form ID and a reason. When Clarity is available it receives the corresponding custom event.
+
+- `form_submission_failed_client` means the browser could not prepare the request.
+- `form_submission_failed_network` means the request failed without a usable response.
+- `form_submission_failed_timeout` means the request timed out. The handler cancels after 20 seconds where AbortController is available. Otherwise the browser controls the timeout.
+- `form_submission_failed_rejected` means Formspree returned a non-success HTTP status.
+
+These events contain no form values or raw errors. They do not count as leads. A timeout or network error leaves delivery uncertain. Check Formspree before counting a lost enquiry. The data layer event needs a separate GTM tag to appear in GA4.

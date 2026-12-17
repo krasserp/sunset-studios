@@ -3,7 +3,7 @@
 <section class="section explore-hero">
   <div class="container">
     <h1>{{ .Title }}</h1>
-    <p>{{ .Params.description }}</p>
+    <p>{{ .Description }}</p>
   </div>
 </section>
 
@@ -73,24 +73,27 @@
 
 {{ end }}
 
-<!-- NATURE -->
-
+{{ range $gallery := slice
+  (dict "title" "Gran Canaria" "images" .Params.nature_gallery "width" 800 "height" 600)
+  (dict "title" "The Studio" "images" .Params.studio_gallery "width" 800 "height" 600)
+  (dict "title" "The apartment" "images" .Params.apartment_gallery "width" 1800 "height" 1013)
+}}
 <section class="section gallery-section">
   <div class="container">
 
     <div class="section-heading">
-      <h2>Gran Canaria</h2>
+      <h2>{{ .title }}</h2>
     </div>
 
     <div class="gallery-grid">
 
-      {{ range .Params.nature_gallery }}
+      {{ range $gallery.images }}
 
       <button type="button" class="gallery-trigger" aria-haspopup="dialog" aria-label="Enlarge image{{ with .alt }}: {{ . }}{{ end }}">
         <img
-          src="{{ .thumb }}"
-          width="800"
-          height="600"
+          src="{{ .thumb | default .image }}"
+          width="{{ $gallery.width }}"
+          height="{{ $gallery.height }}"
           loading="lazy"
           decoding="async"
           alt="{{ .alt }}"
@@ -103,38 +106,7 @@
     </div>
   </div>
 </section>
-
-
-<!-- STUDIO GALLERY -->
-
-<section class="section gallery-section">
-  <div class="container">
-
-    <div class="section-heading">
-      <h2>The Studio</h2>
-    </div>
-
-    <div class="gallery-grid">
-
-      {{ range .Params.studio_gallery }}
-
-      <button type="button" class="gallery-trigger" aria-haspopup="dialog" aria-label="Enlarge image{{ with .alt }}: {{ . }}{{ end }}">
-        <img
-          src="{{ .thumb }}"
-          width="800"
-          height="600"
-          loading="lazy"
-          decoding="async"
-          alt="{{ .alt }}"
-          data-full="{{ .image }}"
-        >
-      </button>
-
-      {{ end }}
-
-    </div>
-  </div>
-</section>
+{{ end }}
 
 {{ partial "lightbox.html" . }}
 

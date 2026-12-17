@@ -21,7 +21,7 @@ Advertising storage is always denied, including when Marketing is enabled. The e
 
 On Analytics withdrawal, the effective Analytics flag is disabled immediately; Clarity receives Consent V2 with both storage types denied and then `stop`. The site expires `_clck` and `_clsk` at the host-only and applicable production-domain root scopes, then reloads to remove the loaded runtime. This also handles shared-cookie changes noticed when a tab regains focus. Stale accessible Clarity cookies are cleaned up on production visits where Analytics is off. Cookie cleanup is limited to those two first-party names; it preserves the necessary consent cookie, other necessary storage, Meta cookies and the saved Marketing/Embedded Content choices. Cookies belonging to Microsoft domains cannot be deleted by this origin; browser privacy controls manage third-party cookies.
 
-Google Tag Manager initialization, the existing Meta Pixel configuration/events and the successful Formspree handler are preserved. Clarity uses its built-in recordings, click/scroll heatmaps and navigation capture across the site, including `/winter-music-retreat/`. No extra scroll handlers, delegated click listeners, custom Clarity identifiers, tags or events were added.
+Google Tag Manager initialization, the existing Meta Pixel configuration/events and the successful Formspree handler are preserved. Clarity uses its built-in recordings, click/scroll heatmaps and navigation capture across the site, including `/winter-music-retreat/`. See [submission diagnostics](contact-form.md#submission-diagnostics) for the consent-gated custom events on failed enquiry attempts.
 
 ## Personal information
 

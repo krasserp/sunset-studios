@@ -111,6 +111,20 @@ nature_gallery:
     thumb: "/images/gran-canaria_15-600.webp"
     alt: "Gran Canaria 15"
 
+apartment_gallery:
+  - image: "/images/appartment/appartment001.webp"
+    alt: "Kitchen, dining table and sofa facing the garden at sunset"
+  - image: "/images/appartment/appartment002.webp"
+    alt: "View through the sliding doors into the dining and sleeping areas"
+  - image: "/images/appartment/appartment003.webp"
+    alt: "Sofa and dining table with the bed beyond the glass partition"
+  - image: "/images/appartment/appartment004.webp"
+    alt: "White kitchen with a stove, sink and refrigerator beside the dining table"
+  - image: "/images/appartment/appartment006.webp"
+    alt: "Sunlight streaming through the garden doors into the living area"
+  - image: "/images/appartment/appartment007.webp"
+    alt: "Kitchen and dining area beside the glass doors to the terrace"
+
 youtube_playlist: "PLo04G8Zjj_ir1uA6Kxz8f8x5ht7dsjQss"
 
 shorts:
